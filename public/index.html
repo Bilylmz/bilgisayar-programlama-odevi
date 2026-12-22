@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Öğrenci yazdırma kotası ve işlemlerini yönetme portalı.">
+  <title>Öğrenci Yazdırma Portalı</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main id="auth" class="auth-layout">
+    <section class="auth-panel">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Yazdırma<span class="brand-small">Öğrenci Portalı</span></span>
+      </a>
+      <div class="auth-content">
+        <div id="login-view" class="auth-view">
+          <h1>Giriş yapın</h1>
+          <p class="muted intro">Öğrenci yazdırma hesabınıza erişin.</p>
+          <form id="login-form">
+            <label for="login-number">Öğrenci numarası</label>
+            <input id="login-number" name="number" inputmode="numeric" autocomplete="username" placeholder="Öğrenci numaranız" required>
+            <div class="label-row"><label for="login-password">Parola</label><button type="button" class="text-button" data-view="forgot">Parolamı unuttum</button></div>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button class="primary full" type="submit">Giriş yap <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="auth-switch">Henüz hesabınız yok mu? <button class="text-button" data-view="register">Kayıt olun</button></p>
+        </div>
+        <div id="register-view" class="auth-view" hidden>
+          <h1>Hesap oluşturun.</h1>
+          <p class="muted intro">İlk kaydınızda 30 kâğıtlık yazdırma kotanız tanımlanır.</p>
+          <form id="register-form">
+            <div class="form-grid"><div><label for="first-name">Ad</label><input id="first-name" name="first_name" autocomplete="given-name" required></div><div><label for="last-name">Soyad</label><input id="last-name" name="last_name" autocomplete="family-name" required></div></div>
+            <label for="reg-number">Öğrenci numarası</label>
+            <input id="reg-number" name="number" inputmode="numeric" required>
+            <label for="reg-email">E-posta adresi</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required>
+            <label for="reg-password">Parola</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="field-hint">En az 8 karakter ve 1 rakam.</p>
+            <label for="answer">Doğrulama</label>
+            <input id="answer" name="answer" inputmode="numeric" placeholder="Numaranızdaki rakamların toplamı" required>
+            <button class="primary full" type="submit">Hesabı oluştur <span>→</span></button>
+          </form>
+          <p class="auth-switch">Zaten hesabınız var mı? <button class="text-button" data-view="login">Giriş yapın</button></p>
+        </div>
+        <div id="forgot-view" class="auth-view" hidden>
+          <h1>Parolanızı mı unuttunuz?</h1>
+          <p class="muted intro">Hesabınızda kayıtlı e-posta adresine bir sıfırlama bağlantısı gönderelim.</p>
+          <form id="forgot-form">
+            <label for="forgot-email">E-posta adresi</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <button class="primary full" type="submit">Bağlantı gönder <span>→</span></button>
+          </form>
+          <p class="recovery-note">Bağlantı 20 dakika boyunca geçerlidir ve yalnızca bir kez kullanılabilir.</p>
+          <p class="auth-switch"><button class="text-button" data-view="login">← Giriş ekranına dön</button></p>
+        </div>
+        <div id="sent-view" class="auth-view" hidden>
+          <div class="recovery-mark" aria-hidden="true">✉</div>
+          <h1>Gelen kutunuzu kontrol edin.</h1>
+          <p class="muted intro">Adres kayıtlıysa sıfırlama bağlantısını gönderdik. E-postayı göremiyorsanız spam klasörünüzü kontrol edin.</p>
+          <button class="primary full" type="button" data-view="login">Giriş ekranına dön</button>
+          <p class="auth-switch">Farklı bir adres mi? <button class="text-button" data-view="forgot">Tekrar dene</button></p>
+        </div>
+        <div id="checking-view" class="auth-view" hidden>
+          <h1>Bağlantı doğrulanıyor.</h1>
+          <p class="muted intro" role="status">Lütfen bekleyin.</p>
+        </div>
+        <div id="reset-view" class="auth-view" hidden>
+          <h1>Yeni parola oluşturun.</h1>
+          <p class="muted intro">Hesabınızın yeni parolasını belirleyin. Güvenliğiniz için mevcut oturumlar kapatılacak.</p>
+          <form id="reset-form">
+            <label for="reset-password">Yeni parola</label>
+            <div class="recovery-field">
+              <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-requirements" required>
+              <button type="button" class="password-toggle" data-password-target="reset-password" aria-pressed="false">Göster</button>
+            </div>
+            <ul id="password-requirements" class="password-requirements" aria-live="polite">
+              <li id="requirement-length">En az 8 karakter</li>
+              <li id="requirement-digit">En az 1 rakam</li>
+            </ul>
+            <label for="reset-confirm">Yeni parola tekrar</label>
+            <div class="recovery-field">
+              <input id="reset-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+              <button type="button" class="password-toggle" data-password-target="reset-confirm" aria-pressed="false">Göster</button>
+            </div>
+            <button class="primary full" type="submit">Parolayı güncelle</button>
+          </form>
+          <p class="auth-switch"><button class="text-button" data-view="login">← Giriş ekranına dön</button></p>
+        </div>
+        <div id="expired-view" class="auth-view" hidden>
+          <h1>Bağlantı artık geçerli değil.</h1>
+          <p class="muted intro">Sıfırlama bağlantısı kullanılmış, geçersiz veya süresi dolmuş olabilir. Güvenliğiniz için yeni bağlantı isteyin.</p>
+          <button class="primary full" type="button" data-view="forgot">Yeni bağlantı iste</button>
+          <p class="auth-switch"><button class="text-button" data-view="login">← Giriş ekranına dön</button></p>
+        </div>
+        <div id="auth-message" class="notice" role="status" hidden></div>
+      </div>
+      <footer class="auth-footer">Bağımsız öğrenci projesi <span>·</span> BGT 101</footer>
+    </section>
+  </main>
+
+  <div id="portal" class="portal-layout" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Yazdırma<span class="brand-small">Öğrenci Portalı</span></span></a>
+      <nav aria-label="Ana menü">
+        <p class="nav-label">PORTAL</p>
+        <button class="nav-button active" data-tab="dashboard"><span aria-hidden="true">◫</span> Genel bakış</button>
+        <button class="nav-button" data-tab="print"><span aria-hidden="true">▤</span> Belge yazdır</button>
+        <button class="nav-button" data-tab="history"><span aria-hidden="true">◷</span> İşlem geçmişi</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="nav-label">HESAP</span>
+        <button id="logout" class="nav-button"><span aria-hidden="true">↪</span> Oturumu kapat</button>
+        <p class="project-label">Bağımsız öğrenci projesi<br><span>BGT 101 · Yazdırma simülasyonu</span></p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumbs">Portal <span>/</span> <strong id="breadcrumb">Genel bakış</strong></div><div class="account"><div class="avatar" id="avatar">Ö</div><div><strong id="student-name">Öğrenci</strong><small id="student-number">Öğrenci numarası</small></div></div></header>
+      <main class="dashboard">
+        <div id="dashboard-view" class="portal-view">
+          <div class="heading-row"><div><h1 id="greeting">Hoş geldiniz.</h1><p class="muted">Kotanız ve yazdırma işlemleriniz</p></div><button class="primary" data-tab="print">＋ Yeni yazdırma</button></div>
+          <div class="summary-grid">
+            <article class="quota-card">
+              <div class="card-top"><span>Kalan kota</span><span class="quota-tag">Kâğıt</span></div>
+              <div class="quota-value"><strong id="quota">30</strong><span>/ 30</span></div>
+              <progress id="quota-bar" max="30" value="30" aria-label="Kalan kota"></progress>
+              <div class="card-bottom"><span id="quota-label">30 kâğıt kullanılabilir</span><strong id="quota-percent">100%</strong></div>
+            </article>
+            <article class="stat-card"><p>Kullanılan kâğıt</p><strong id="stat-sheets">0</strong></article>
+            <article class="stat-card"><p>Yazdırılan sayfa</p><strong id="stat-pages">0</strong></article>
+            <article class="stat-card"><p>Başarılı işlem</p><strong id="stat-jobs">0</strong></article>
+          </div>
+          <section class="surface history-card"><div class="section-head"><div><h2>Son işlemler</h2><p class="muted">Son yazdırma işlemleriniz.</p></div><button class="text-button" data-tab="history">Tüm işlemler →</button></div><div id="recent-history"></div></section>
+        </div>
+        <div id="print-view" class="portal-view" hidden>
+          <div class="heading-row"><div><h1>Belge yazdır</h1><p class="muted">Yazdırma işlemini planlayın.</p></div></div>
+          <div class="print-grid">
+            <section class="surface print-form"><h2>Belge bilgileri</h2><p class="muted">Bu işlem fiziksel çıktı almaz; kota simülasyonudur.</p><form id="print-form">
+              <label for="pages">Sayfa sayısı</label><input id="pages" name="pages" type="number" min="1" max="100000" step="1" value="1" required>
+              <label for="copies">Kopya sayısı</label><input id="copies" name="copies" type="number" min="1" max="100000" step="1" value="1" required>
+              <fieldset><legend>Yazdırma türü</legend><div class="mode-options"><label class="mode-option"><input type="radio" name="mode" value="T" checked><span><strong>Tek taraflı</strong><small>Her sayfa bir kâğıt</small></span></label><label class="mode-option"><input type="radio" name="mode" value="C"><span><strong>Çift taraflı</strong><small>Bir kâğıda iki sayfa</small></span></label></div></fieldset>
+              <button class="primary full" type="submit">Yazdırmayı onayla <span>→</span></button>
+            </form></section>
+            <section class="surface print-calculation"><span class="stat-icon">▤</span><h2>İşlem özeti</h2><div class="calculation-line"><span>Gereken kâğıt</span><strong id="required-sheets">1</strong></div><div class="calculation-line"><span>Mevcut kota</span><strong id="current-quota">30</strong></div><div class="calculation-line total"><span>İşlem sonrası kalan</span><strong id="after-quota">29</strong></div><div id="calc-warning" class="notice error" hidden>Bu işlem için yeterli kotanız yok.</div></section>
+          </div>
+        </div>
+        <div id="history-view" class="portal-view" hidden>
+          <div class="heading-row"><div><h1>İşlem geçmişi</h1><p class="muted">Tamamlanan yazdırma işlemleriniz.</p></div></div>
+          <section class="surface history-card"><div class="section-head"><div><h2>Yazdırma işlemleri</h2><p class="muted">En son 50 işlem.</p></div></div><div id="all-history"></div></section>
+        </div>
+        <div id="portal-message" class="notice" role="status" hidden></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

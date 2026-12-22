@@ -1,0 +1,25 @@
+{
+  "name": "ogrenci-yazdirma-portali",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["python_workers"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ogrenci-yazdirma-portali",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://portal.ilaisec.com",
+    "MAIL_FROM": "portal@ilaisec.com"
+  },
+  "routes": [{"pattern": "portal.ilaisec.com", "custom_domain": true}],
+  "workers_dev": false
+}
