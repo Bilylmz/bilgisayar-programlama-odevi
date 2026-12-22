@@ -21,3 +21,7 @@ body{background:var(--bg)}.auth-layout{display:flex;min-height:100vh;justify-con
 .password-requirements .satisfied:before{background:#7bd6ad;border-color:#7bd6ad;box-shadow:0 0 0 3px #7bd6ad19}
 .recovery-note{font-size:.77rem;color:#9297a1;line-height:1.55;margin-top:14px}
 .recovery-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #363a43;border-radius:10px;background:#1d2026;color:#bdcadb;margin-bottom:18px;font-size:1.25rem}
+
+/* Auth and navigation layout without the previous branding. */
+.auth-panel>.auth-content{margin:auto;align-self:center}
+@media(min-width:801px){.sidebar nav{margin-top:8px}}
